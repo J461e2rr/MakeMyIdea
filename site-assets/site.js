@@ -230,6 +230,16 @@ function detail(idea){
 }
 function render(animate=true){
   const [route,id]=location.hash.slice(1).split('/');
+  if(route==='moderation' && apiOrigin){
+    location.replace(apiOrigin+'/index.html#moderation');
+    return;
+  }
+  if(route==='profile' && live.me && sessionStorage.getItem('mmi.moderationLogin')){
+    sessionStorage.removeItem('mmi.moderationLogin');
+    location.replace('#moderation');
+    return;
+  }
+  if(route==='moderation')sessionStorage.removeItem('mmi.moderationLogin');
   const person=live.users.find(u=>encodeURIComponent(u.handle)===id);
   const selected=catalog(true).find(i=>String(i.id)===id);
   const page=['profile','edit','settings','register','setup','compose','topics','moderation'].includes(route)||route==='idea'&&selected||route==='user'&&person?route:'feed';

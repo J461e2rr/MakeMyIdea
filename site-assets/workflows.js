@@ -90,7 +90,10 @@ function moderation(){
     const panel=el('section','moderation-access');
     panel.append(el('h1','','Кабинет модератора'));
     panel.append(el('p','',live.authenticated?'У вашего аккаунта пока нет прав модератора.':'Войдите через Telegram, чтобы открыть кабинет.'));
-    if(!live.authenticated)panel.append(button('Войти через Telegram','',()=>location.hash='register'));
+    if(!live.authenticated)panel.append(button('Войти через Telegram','',()=>{
+      sessionStorage.setItem('mmi.moderationLogin','1');
+      location.assign('/auth/start');
+    }));
     panel.append(button('К ленте','',()=>location.hash='feed'));
     screen.append(panel);
     return;
