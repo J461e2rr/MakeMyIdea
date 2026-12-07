@@ -91,8 +91,9 @@ function moderation(){
     panel.append(el('h1','','Кабинет модератора'));
     panel.append(el('p','',live.authenticated?'У вашего аккаунта пока нет прав модератора.':'Войдите через Telegram, чтобы открыть кабинет.'));
     if(!live.authenticated)panel.append(button('Войти через Telegram','',()=>{
+      if(apiOrigin){location.replace(apiOrigin+'/index.html#moderation');return}
       sessionStorage.setItem('mmi.moderationLogin','1');
-      location.assign('/auth/start');
+      location.assign(apiOrigin+'/auth/start');
     }));
     panel.append(button('К ленте','',()=>location.hash='feed'));
     screen.append(panel);
