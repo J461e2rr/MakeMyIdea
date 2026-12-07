@@ -86,7 +86,15 @@ function composer(){
 }
 let queueKind='idea',queueStatus='pending',query='',selectedId='';
 function moderation(){
-  if(!live.admin){screen.append(el('p','empty','Кабинет доступен модератору после входа.'));return}
+  if(!live.admin){
+    const panel=el('section','moderation-access');
+    panel.append(el('h1','','Кабинет модератора'));
+    panel.append(el('p','',live.authenticated?'У вашего аккаунта пока нет прав модератора.':'Войдите через Telegram, чтобы открыть кабинет.'));
+    if(!live.authenticated)panel.append(button('Войти через Telegram','',()=>location.hash='register'));
+    panel.append(button('К ленте','',()=>location.hash='feed'));
+    screen.append(panel);
+    return;
+  }
   const shell=el('section','desk'),head=el('header','desk-head'),brand=picture('site-assets/wordmark.svg','','Make my idea');
   const sky=el('div','desk-sky');sky.setAttribute('aria-hidden','true');
   for(const glyph of ['✳','{ · }','✧','⌘','≈','(◕‿◕)','⟡','∷','↝','✣','⌁','⊹'])sky.append(el('span','',glyph));
